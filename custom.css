@@ -1067,3 +1067,277 @@
   height: 38px !important;
   max-height: 38px !important;
 }
+
+/* ===== REPLY PREVIEW: compact glass, preserve Beeper's internal layout ===== */
+.right-thread .conversation .compose-message-container .compose-text .linked-message-content.LinkedMessage-module__linkedMessageContent,
+.right-thread .conversation .compose-message-container .compose-text .LinkedMessage-module__linkedMessageContent {
+  box-sizing: border-box !important;
+  min-height: 30px !important;
+  height: 30px !important;
+  max-height: 30px !important;
+  max-width: min(340px, calc(100% - 24px)) !important;
+  padding: 0 30px 0 12px !important;
+  margin: 0 !important;
+  border-radius: 15px !important;
+  overflow: hidden !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.052), rgba(255,255,255,.016)),
+    rgba(24,24,26,.70) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.18) !important;
+  backdrop-filter: blur(20px) saturate(1.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -1px 0 rgba(0,0,0,.24),
+    0 3px 12px rgba(0,0,0,.16) !important;
+  color: rgba(255,255,255,.80) !important;
+}
+
+/* Keep Beeper's native child structure visible; only neutralize obvious slab-like wrappers. */
+.right-thread .conversation .compose-message-container .compose-text .LinkedMessage-module__linkedMessageContent [class*="background"],
+.right-thread .conversation .compose-message-container .compose-text .LinkedMessage-module__linkedMessageContent [class*="container"] {
+  box-shadow: none !important;
+}
+
+/* Compact close control without changing content flow. */
+.right-thread .conversation .compose-message-container .compose-text .linked-message button {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.10) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+
+.right-thread .conversation .compose-message-container .compose-text .linked-message button svg {
+  width: 11px !important;
+  height: 11px !important;
+}
+
+/* ===== REPLY PREVIEW V2: grow cleanly for multi-line replies ===== */
+/* Keep the normal composer at 38px, but let the capsule grow only while a reply is attached. */
+.right-thread .conversation .compose-message-container .ComposeMessage-module__input.compose-text:has(.LinkedMessage-module__linkedMessageContent) {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 38px !important;
+  overflow: hidden !important;
+}
+
+.right-thread .conversation .compose-message-container .ComposeMessage-module__messageInputExternal:has(.LinkedMessage-module__linkedMessageContent) {
+  display: block !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  padding: 5px 7px 1px !important;
+  box-sizing: border-box !important;
+}
+
+/* The reply wrapper is only an anchor for the close button; don't change Beeper's content flow. */
+.right-thread .conversation .compose-message-container .compose-text .linked-message {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+/* One line stays compact; longer replies naturally grow to two/three lines. */
+.right-thread .conversation .compose-message-container .compose-text .linked-message-content.LinkedMessage-module__linkedMessageContent,
+.right-thread .conversation .compose-message-container .compose-text .LinkedMessage-module__linkedMessageContent {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 30px !important;
+  height: auto !important;
+  max-height: 68px !important;
+  padding: 6px 34px 6px 12px !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  color: rgba(255,255,255,.80) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.050), rgba(255,255,255,.014)),
+    rgba(22,22,24,.64) !important;
+  border: 1px solid rgba(255,255,255,.11) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.16) !important;
+  backdrop-filter: blur(18px) saturate(1.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 -1px 0 rgba(0,0,0,.22) !important;
+}
+
+/* Remove the native dark slab without touching layout/content. */
+.right-thread .conversation .compose-message-container .compose-text .LinkedMessage-module__linkedMessageContent > * {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Let actual reply text wrap naturally instead of clipping to one line. */
+.right-thread .conversation .compose-message-container .compose-text .LinkedMessage-module__linkedMessageContent p,
+.right-thread .conversation .compose-message-container .compose-text .LinkedMessage-module__linkedMessageContent span,
+.right-thread .conversation .compose-message-container .compose-text .LinkedMessage-module__linkedMessageContent div {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 16px !important;
+}
+
+/* Keep X inside the preview, top-right, so it stays correct as the card grows. */
+.right-thread .conversation .compose-message-container .compose-text .linked-message button {
+  position: absolute !important;
+  z-index: 5 !important;
+  top: 6px !important;
+  right: 6px !important;
+  transform: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.10) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+
+/* ===== REPLY PREVIEW V3: real multi-line growth ===== */
+/* Normal composer stays 38px. A reply preview adds height above it instead of being squeezed into that 38px row. */
+.right-thread .conversation .compose-message-container .ComposeMessage-module__input.compose-text:has(.LinkedMessage-module__linkedMessageContent) {
+  min-height: 38px !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.right-thread .conversation .compose-message-container .ComposeMessage-module__messageInputExternal:has(.LinkedMessage-module__linkedMessageContent) {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  padding: 6px 8px 2px !important;
+  overflow: visible !important;
+}
+
+/* Keep the wrapper full-width so the preview can measure against the composer. */
+.right-thread .conversation .compose-message-container .ComposeMessage-module__messageInputExternal .linked-message {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* Short replies stay compact. Long replies expand and wrap up to ~3 lines. */
+.right-thread .conversation .compose-message-container .linked-message-content.LinkedMessage-module__linkedMessageContent,
+.right-thread .conversation .compose-message-container .LinkedMessage-module__linkedMessageContent {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: fit-content !important;
+  min-width: 170px !important;
+  max-width: min(420px, calc(100% - 34px)) !important;
+  min-height: 30px !important;
+  height: auto !important;
+  max-height: 74px !important;
+  padding: 6px 32px 6px 12px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  text-overflow: clip !important;
+  line-height: 16px !important;
+  border-radius: 14px !important;
+  color: rgba(255,255,255,.80) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.050), rgba(255,255,255,.014)),
+    rgba(22,22,24,.64) !important;
+  border: 1px solid rgba(255,255,255,.11) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.16) !important;
+  backdrop-filter: blur(18px) saturate(1.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 -1px 0 rgba(0,0,0,.22) !important;
+}
+
+/* Preserve all native reply content, but allow its text nodes to wrap. */
+.right-thread .conversation .compose-message-container .LinkedMessage-module__linkedMessageContent > *,
+.right-thread .conversation .compose-message-container .LinkedMessage-module__linkedMessageContent p,
+.right-thread .conversation .compose-message-container .LinkedMessage-module__linkedMessageContent span {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-overflow: clip !important;
+}
+
+/* Keep the close button pinned to the preview's top-right as the card grows. */
+.right-thread .conversation .compose-message-container .ComposeMessage-module__messageInputExternal .linked-message button {
+  position: absolute !important;
+  z-index: 5 !important;
+  top: 5px !important;
+  right: 5px !important;
+  transform: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.10) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+
+/* ===== REPLY PREVIEW V4: remove Beeper's one-line clamp ===== */
+.right-thread .conversation .compose-message-container .LinkedMessage-module__linkedMessageContent {
+  width: max-content !important;
+  max-width: min(420px, calc(100% - 34px)) !important;
+  min-width: 170px !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  line-height: 16px !important;
+}
+
+/* Beeper clamps the preview text internally. Preserve the content, just remove that one-line clamp. */
+.right-thread .conversation .compose-message-container .LinkedMessage-module__linkedMessageContent * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+}
+
+/* Allow up to three clean lines before clipping the preview card itself. */
+.right-thread .conversation .compose-message-container .LinkedMessage-module__linkedMessageContent {
+  max-height: 60px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
