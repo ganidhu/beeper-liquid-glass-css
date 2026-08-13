@@ -1,0 +1,1069 @@
+/* Beeper Liquid Glass - exact name row target */
+
+:root {
+  --beeper-glass-tint: rgba(255,255,255,.055);
+  --beeper-glass-border: rgba(255,255,255,.18);
+  --beeper-glass-inner: rgba(255,255,255,.30);
+}
+
+/* Keep all outer header/card/avatar geometry native. */
+.thread-header-left,
+.thread-header-card,
+.thread-header-avatar,
+.thread-header-info {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Compact name + chevron pill. Pull it upward so it tucks under the avatar. */
+.thread-header-name-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 5px 11px !important;
+  border-radius: 999px !important;
+  background: var(--beeper-glass-tint) !important;
+  border: 1px solid var(--beeper-glass-border) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4) !important;
+  backdrop-filter: blur(18px) saturate(1.4) !important;
+  box-shadow:
+    inset 0 0 18px -8px var(--beeper-glass-inner),
+    0 4px 18px rgba(0,0,0,.18) !important;
+  transform: translateY(-5px) !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Avatar sits visually above the tucked pill. */
+.thread-header-avatar {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.thread-header-name,
+.thread-header .thread-title-top {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+.thread-header .thread-title-top {
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 600 !important;
+}
+
+/* ===== COMPOSER: iMessage-style liquid glass ===== */
+
+/* Outer composer stays invisible. The controls themselves carry the glass. */
+.right-thread .conversation .compose-message-container {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Main input capsule. */
+.right-thread .conversation .compose-message-container .compose-text {
+  min-height: 42px !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018)),
+    rgba(27,27,29,.76) !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.25) !important;
+  backdrop-filter: blur(26px) saturate(1.25) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 -1px 0 rgba(0,0,0,.28),
+    0 5px 18px rgba(0,0,0,.20) !important;
+  overflow: hidden !important;
+}
+
+/* Keep the actual editor visually part of the same capsule. */
+.right-thread .conversation .compose-message-container #message-input,
+.right-thread .conversation .compose-message-container .message-input-scroll {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Outer composer actions, like + and Send, become matching circular glass controls. */
+.right-thread .conversation .compose-message-container button {
+  border-radius: 999px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018)),
+    rgba(27,27,29,.76) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.2) !important;
+  backdrop-filter: blur(22px) saturate(1.2) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -1px 0 rgba(0,0,0,.25),
+    0 4px 14px rgba(0,0,0,.18) !important;
+}
+
+/* Icons inside the main input should float directly on the capsule, not form pills. */
+.right-thread .conversation .compose-message-container .compose-text button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Gentle hover only. */
+.right-thread .conversation .compose-message-container > * button:hover,
+.right-thread .conversation .compose-message-container .compose-text:hover {
+  border-color: rgba(255,255,255,.18) !important;
+}
+
+/* ===== SCROLL EDGE: smooth iMessage-style fade + blur ===== */
+
+/* Keep Beeper's native fade, but make it softer and longer. */
+.messages-list-scrolling-container.fadeout-top {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0,0,0,.18) 18px,
+    rgba(0,0,0,.58) 48px,
+    #000 92px
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0,0,0,.18) 18px,
+    rgba(0,0,0,.58) 48px,
+    #000 92px
+  ) !important;
+}
+
+/* Progressive blur layer. Header remains above this at z-index 11. */
+.messages-list-wrapper::before {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 96px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,10,11,.42) 0%,
+    rgba(10,10,11,.12) 48%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.72) 34%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.72) 34%, transparent 100%);
+}
+
+/* ===== COMPOSER PLUS MENU: vertical glass sheet ===== */
+
+/* Exact current Beeper v4 hidden-controls classes. */
+._container_dxjol_1 {
+  position: sticky !important;
+  bottom: 5px !important;
+  overflow: visible !important;
+  z-index: 50 !important;
+}
+
+/* Replace native horizontal reveal with an anchored vertical panel. */
+._controls_dxjol_9 {
+  position: absolute !important;
+  left: 0 !important;
+  bottom: calc(100% + 10px) !important;
+  width: 244px !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-end !important;
+  gap: 2px !important;
+
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(9px) scale(.975) !important;
+  transform-origin: bottom left !important;
+
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 18px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.018)),
+    rgba(27,27,29,.86) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.28) !important;
+  backdrop-filter: blur(28px) saturate(1.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 -1px 0 rgba(0,0,0,.28),
+    0 16px 40px rgba(0,0,0,.34) !important;
+
+  transition:
+    opacity 170ms ease,
+    transform 220ms cubic-bezier(.2,.8,.2,1),
+    max-height 220ms cubic-bezier(.2,.8,.2,1),
+    padding 180ms ease,
+    visibility 0s linear 220ms !important;
+}
+
+._unveiled_dxjol_36 ._controls_dxjol_9 {
+  width: 244px !important;
+  max-height: 440px !important;
+  padding: 8px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1) !important;
+  transition:
+    opacity 170ms ease,
+    transform 220ms cubic-bezier(.2,.8,.2,1),
+    max-height 220ms cubic-bezier(.2,.8,.2,1),
+    padding 180ms ease,
+    visibility 0s !important;
+}
+
+/* Rows. Beeper's IconButton exposes aria-label, so reuse it as visible text. */
+._controls_dxjol_9 button.btn-icon {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 11px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: rgba(255,255,255,.92) !important;
+  transition: background 140ms ease, transform 140ms ease !important;
+}
+
+._controls_dxjol_9 button.btn-icon::after {
+  content: attr(aria-label);
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: rgba(255,255,255,.90);
+}
+
+._controls_dxjol_9 button.btn-icon:hover {
+  background: rgba(255,255,255,.075) !important;
+}
+
+._controls_dxjol_9 button.btn-icon:active {
+  transform: scale(.985) !important;
+  background: rgba(255,255,255,.10) !important;
+}
+
+._controls_dxjol_9 button.btn-icon svg {
+  flex: 0 0 auto !important;
+}
+
+/* Plus becomes X while open, as before, but smoother. */
+._toggle_dxjol_13 svg {
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1) !important;
+}
+
+._unveiled_dxjol_36 ._toggle_dxjol_13 svg {
+  transform: rotate(45deg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ._controls_dxjol_9,
+  ._toggle_dxjol_13 svg {
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ===== SCROLL REFRACTION: subtle message drift around the floating header ===== */
+/* Chromium scroll-driven animation. Position based, so it stays smooth both directions. */
+@supports (animation-timeline: view()) {
+  .messages-list-scrolling-container .message-container {
+    view-timeline-name: --beeper-message-pass;
+    view-timeline-axis: block;
+  }
+
+  .messages-list-scrolling-container .message-container .message-children {
+    animation: beeper-liquid-pass-received 1ms linear both;
+    animation-timeline: --beeper-message-pass;
+    animation-range: cover 66% cover 100%;
+    transform-origin: center center;
+    will-change: transform, filter, opacity;
+  }
+
+  .messages-list-scrolling-container .message-container.is-sender .message-children {
+    animation-name: beeper-liquid-pass-sent;
+  }
+
+  /* Text swims a tiny bit farther than its bubble, like optical refraction. */
+  .messages-list-scrolling-container .message-container .message-text-container {
+    animation: beeper-liquid-text-received 1ms linear both;
+    animation-timeline: --beeper-message-pass;
+    animation-range: cover 72% cover 100%;
+    will-change: transform;
+  }
+
+  .messages-list-scrolling-container .message-container.is-sender .message-text-container {
+    animation-name: beeper-liquid-text-sent;
+  }
+
+  @keyframes beeper-liquid-pass-received {
+    0%, 48% {
+      transform: translate3d(0,0,0) scale(1);
+      filter: blur(0);
+      opacity: 1;
+    }
+    72% {
+      transform: translate3d(-2px,-1px,0) scale(.998);
+      filter: blur(.15px);
+      opacity: .98;
+    }
+    100% {
+      transform: translate3d(-9px,-4px,0) scale(.986);
+      filter: blur(1.15px);
+      opacity: .72;
+    }
+  }
+
+  @keyframes beeper-liquid-pass-sent {
+    0%, 48% {
+      transform: translate3d(0,0,0) scale(1);
+      filter: blur(0);
+      opacity: 1;
+    }
+    72% {
+      transform: translate3d(2px,-1px,0) scale(.998);
+      filter: blur(.15px);
+      opacity: .98;
+    }
+    100% {
+      transform: translate3d(9px,-4px,0) scale(.986);
+      filter: blur(1.15px);
+      opacity: .72;
+    }
+  }
+
+  @keyframes beeper-liquid-text-received {
+    0%, 55% { transform: translate3d(0,0,0) scaleX(1); }
+    100% { transform: translate3d(-2.5px,-.5px,0) scaleX(.994); }
+  }
+
+  @keyframes beeper-liquid-text-sent {
+    0%, 55% { transform: translate3d(0,0,0) scaleX(1); }
+    100% { transform: translate3d(2.5px,-.5px,0) scaleX(.994); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .messages-list-scrolling-container .message-container .message-children,
+  .messages-list-scrolling-container .message-container .message-text-container {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* ===== COMPOSER PROGRESSIVE COLOR BLUR ===== */
+/* Exact DOM target from current Beeper composer. */
+.ComposeMessage-module__input.compose-text {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(120% 180% at 8% 0%, rgba(53, 96, 190, .14) 0%, rgba(53, 96, 190, .05) 34%, transparent 64%),
+    radial-gradient(95% 150% at 88% 100%, rgba(124, 74, 180, .09) 0%, rgba(124, 74, 180, .035) 38%, transparent 68%),
+    linear-gradient(180deg, rgba(255,255,255,.048), rgba(255,255,255,.014)),
+    rgba(24,24,27,.68) !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.105),
+    inset 0 -1px 0 rgba(0,0,0,.28),
+    0 5px 18px rgba(0,0,0,.20) !important;
+}
+
+/* Stronger refraction on the left/top, fading away across the pill. */
+.ComposeMessage-module__input.compose-text::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(95% 160% at 5% 10%, rgba(76, 128, 255, .11), transparent 70%),
+    linear-gradient(90deg, rgba(255,255,255,.035), transparent 72%);
+  -webkit-backdrop-filter: blur(30px) saturate(1.32) brightness(1.04);
+  backdrop-filter: blur(30px) saturate(1.32) brightness(1.04);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.86) 30%, rgba(0,0,0,.38) 62%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.86) 30%, rgba(0,0,0,.38) 62%, transparent 100%);
+}
+
+/* Softer secondary blur toward the right/bottom for a smooth falloff. */
+.ComposeMessage-module__input.compose-text::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(90% 120% at 92% 100%, rgba(160, 92, 210, .055), transparent 72%);
+  -webkit-backdrop-filter: blur(12px) saturate(1.16);
+  backdrop-filter: blur(12px) saturate(1.16);
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, rgba(0,0,0,.25) 48%, rgba(0,0,0,.75) 100%);
+  mask-image: linear-gradient(90deg, transparent 20%, rgba(0,0,0,.25) 48%, rgba(0,0,0,.75) 100%);
+}
+
+/* Keep editor + inner controls above the blur layers. */
+.ComposeMessage-module__input.compose-text > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* ===== COMPOSER BACKDROP: progressive liquid fade ===== */
+/* Long, feathered fade so the blur never ends on a visible horizontal line. */
+.ComposeMessage-module__wrapper {
+  position: relative !important;
+  isolation: isolate !important;
+  background: transparent !important;
+}
+
+.ComposeMessage-module__wrapper::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 190px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,10,11,0) 0%,
+    rgba(10,10,11,.018) 18%,
+    rgba(10,10,11,.055) 34%,
+    rgba(10,10,11,.13) 50%,
+    rgba(10,10,11,.28) 68%,
+    rgba(10,10,11,.50) 84%,
+    rgba(10,10,11,.72) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(1.22);
+  backdrop-filter: blur(20px) saturate(1.22);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,.035) 12%,
+    rgba(0,0,0,.10) 24%,
+    rgba(0,0,0,.22) 38%,
+    rgba(0,0,0,.42) 54%,
+    rgba(0,0,0,.68) 72%,
+    rgba(0,0,0,.88) 88%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,.035) 12%,
+    rgba(0,0,0,.10) 24%,
+    rgba(0,0,0,.22) 38%,
+    rgba(0,0,0,.42) 54%,
+    rgba(0,0,0,.68) 72%,
+    rgba(0,0,0,.88) 88%,
+    #000 100%
+  );
+}
+
+.ComposeMessage-module__row {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Make the actual input feel slightly more translucent near its top edge. */
+.ComposeMessage-module__input.compose-text {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.070) 0%,
+      rgba(255,255,255,.028) 34%,
+      rgba(255,255,255,.010) 100%
+    ),
+    rgba(24,24,26,.70) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.30) !important;
+  backdrop-filter: blur(28px) saturate(1.30) !important;
+  border-color: rgba(255,255,255,.15) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 0 -1px 0 rgba(0,0,0,.34),
+    0 5px 18px rgba(0,0,0,.20) !important;
+}
+
+.ComposerHiddenActions-module__toggle,
+.ComposeMessage-module__rightButtons > button {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.018)),
+    rgba(24,24,26,.72) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.24) !important;
+  backdrop-filter: blur(24px) saturate(1.24) !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.11),
+    inset 0 -1px 0 rgba(0,0,0,.30),
+    0 4px 15px rgba(0,0,0,.18) !important;
+}
+
+/* ===== ELASTIC SCROLL SUPPORT ===== */
+/* JS toggles transforms on the container itself so existing bubble refraction stays independent. */
+.messages-list-scrolling-container.beeper-elastic-scroll .message-container {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .messages-list-scrolling-container.beeper-elastic-scroll .message-container {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ===== NEW MESSAGE PILL: same liquid glass as contact pill ===== */
+.ScrollToBottom-module__newMessagesContainer {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  background: var(--beeper-glass-tint) !important;
+  border: 1px solid var(--beeper-glass-border) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4) !important;
+  backdrop-filter: blur(18px) saturate(1.4) !important;
+  box-shadow:
+    inset 0 0 18px -8px var(--beeper-glass-inner),
+    0 4px 18px rgba(0,0,0,.18) !important;
+  color: rgba(255,255,255,.92) !important;
+}
+
+.ScrollToBottom-module__newMessagesContainer > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ScrollToBottom-module__newMessagesContainer .ScrollToBottom-module__count {
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.10) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+
+.ScrollToBottom-module__newMessagesContainer .ScrollToBottom-module__kbdShortcut {
+  background: rgba(255,255,255,.06) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+
+/* ===== NEW MESSAGE PILL: alignment cleanup ===== */
+.ScrollToBottom-module__scrollToBottom.ScrollToBottom-module__newMessagesContainer {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 36px !important;
+  padding: 5px 10px 5px 8px !important;
+  border-radius: 999px !important;
+  line-height: 1 !important;
+  transform: translateY(-1px) !important;
+}
+
+.ScrollToBottom-module__scrollToBottom.ScrollToBottom-module__newMessagesContainer > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ScrollToBottom-module__count {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+  padding: 0 !important;
+}
+
+.ScrollToBottom-module__scrollToBottom.ScrollToBottom-module__newMessagesContainer > span:nth-child(2) {
+  font-size: 12px !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  padding: 0 !important;
+}
+
+.ScrollToBottom-module__scrollToBottom.ScrollToBottom-module__newMessagesContainer > span:last-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  margin-left: 2px !important;
+}
+
+.ScrollToBottom-module__kbdShortcut {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+  padding: 0 !important;
+}
+
+
+/* ===== COMPOSER: hide network/social icon ===== */
+#message-input > .ComposerNetworkIcon-module__container,
+#message-input .ComposerNetworkIcon-module__container {
+  display: none !important;
+}
+
+/* Remove any leftover spacing before the editable text. */
+#message-input {
+  gap: 0 !important;
+}
+
+/* ===== COMPOSER FADE V2: fade inside the message viewport, not the composer ===== */
+/* The old composer pseudo-element was clipped at the composer's top edge. */
+.ComposeMessage-module__wrapper::before {
+  content: none !important;
+  display: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Keep every composer shell fully transparent so there is no horizontal seam. */
+.ComposeMessage-module__wrapper,
+.ComposeMessage-module__row,
+.right-thread .conversation .compose-message-container {
+  background: transparent !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+
+/* The fade now lives INSIDE the full message viewport and rises into the chat. */
+.messages-list-wrapper::after {
+  content: "";
+  position: absolute;
+  z-index: 9;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 170px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(8,8,9,0) 0%,
+    rgba(8,8,9,.015) 16%,
+    rgba(8,8,9,.045) 30%,
+    rgba(8,8,9,.10) 44%,
+    rgba(8,8,9,.20) 58%,
+    rgba(8,8,9,.36) 72%,
+    rgba(8,8,9,.56) 86%,
+    rgba(8,8,9,.74) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,.02) 12%,
+    rgba(0,0,0,.07) 24%,
+    rgba(0,0,0,.16) 38%,
+    rgba(0,0,0,.32) 52%,
+    rgba(0,0,0,.54) 68%,
+    rgba(0,0,0,.78) 84%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,.02) 12%,
+    rgba(0,0,0,.07) 24%,
+    rgba(0,0,0,.16) 38%,
+    rgba(0,0,0,.32) 52%,
+    rgba(0,0,0,.54) 68%,
+    rgba(0,0,0,.78) 84%,
+    #000 100%
+  );
+}
+
+/* ===== COMPOSER BASE: remove the gray slab under the glass controls ===== */
+/* Beeper's native composer wrapper sits on var(--color-background-app),
+   which is the hard dark-gray strip visible below the chat. Match the
+   message canvas instead and let the viewport fade above do the blending. */
+.right-thread .conversation .compose-message-container,
+.ComposeMessage-module__wrapper,
+.ComposeMessage-module__row {
+  background-color: #000 !important;
+  background-image: none !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Keep the actual glass controls above that neutral black base. */
+.ComposeMessage-module__input.compose-text,
+.ComposerHiddenActions-module__toggle,
+.ComposeMessage-module__rightButtons > button {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+
+/* ===== TRUE COMPOSER OVERLAY V3 ===== */
+/* The wrapper you identified is the exact native solid-color slab. */
+.right-thread .conversation {
+  position: relative !important;
+}
+
+/* Take the composer out of normal flex flow so messages can exist behind it. */
+.right-thread .conversation > .compose-message-container {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 30 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Kill Beeper's solid app-color slab on the exact element you tested. */
+.right-thread .conversation .compose-message-container > .ComposeMessage-module__wrapper,
+.right-thread .conversation .ComposeMessage-module__wrapper,
+.right-thread .conversation .ComposeMessage-module__row {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Give the message viewport the full height now that composer overlays it. */
+.right-thread .conversation > .panes {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+
+/* Preserve room for the final message while still allowing scroll-behind. */
+.right-thread .conversation .messages-list-scrolling-container {
+  padding-bottom: 74px !important;
+  scroll-padding-bottom: 74px !important;
+}
+
+/* Feathered liquid blur behind and above the composer. */
+.right-thread .conversation .ComposeMessage-module__wrapper {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+
+.right-thread .conversation .ComposeMessage-module__wrapper::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: -130px !important;
+  bottom: 0 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    to bottom,
+    rgba(8,8,9,0) 0%,
+    rgba(8,8,9,.008) 20%,
+    rgba(8,8,9,.025) 34%,
+    rgba(8,8,9,.070) 49%,
+    rgba(8,8,9,.16) 64%,
+    rgba(8,8,9,.31) 78%,
+    rgba(8,8,9,.50) 90%,
+    rgba(8,8,9,.62) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.20) !important;
+  backdrop-filter: blur(20px) saturate(1.20) !important;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,.015) 15%,
+    rgba(0,0,0,.06) 29%,
+    rgba(0,0,0,.16) 43%,
+    rgba(0,0,0,.34) 58%,
+    rgba(0,0,0,.58) 74%,
+    rgba(0,0,0,.82) 89%,
+    #000 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,.015) 15%,
+    rgba(0,0,0,.06) 29%,
+    rgba(0,0,0,.16) 43%,
+    rgba(0,0,0,.34) 58%,
+    rgba(0,0,0,.58) 74%,
+    rgba(0,0,0,.82) 89%,
+    #000 100%
+  ) !important;
+}
+
+/* Controls stay above the overlay blur. */
+.right-thread .conversation .ComposeMessage-module__row {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* ===== COMPOSER OVERLAY V4: tighter fade, no message glow ===== */
+.right-thread .conversation .ComposeMessage-module__wrapper::before {
+  top: -46px !important;
+  bottom: 0 !important;
+  background: linear-gradient(
+    to bottom,
+    rgba(8,8,9,0) 0%,
+    rgba(8,8,9,0) 18%,
+    rgba(8,8,9,.035) 34%,
+    rgba(8,8,9,.11) 50%,
+    rgba(8,8,9,.24) 66%,
+    rgba(8,8,9,.42) 82%,
+    rgba(8,8,9,.58) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(1.10) !important;
+  backdrop-filter: blur(15px) saturate(1.10) !important;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 18%,
+    rgba(0,0,0,.10) 34%,
+    rgba(0,0,0,.28) 50%,
+    rgba(0,0,0,.52) 66%,
+    rgba(0,0,0,.78) 82%,
+    #000 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 18%,
+    rgba(0,0,0,.10) 34%,
+    rgba(0,0,0,.28) 50%,
+    rgba(0,0,0,.52) 66%,
+    rgba(0,0,0,.78) 82%,
+    #000 100%
+  ) !important;
+}
+
+
+/* ===== UNIFIED MESSAGE BOTTOM FADE V5 ===== */
+/* Remove the older full-width viewport blur. It caused messages to pop/flicker. */
+.right-thread .conversation .messages-list-wrapper::after {
+  content: none !important;
+  display: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Fade BOTH received and sent messages through the same compositor mask. */
+.right-thread .conversation .messages-list-scrolling-container,
+.right-thread .conversation .messages-list-scrolling-container.fadeout-top {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(0,0,0,.18) 18px,
+    rgba(0,0,0,.58) 48px,
+    #000 92px,
+    #000 calc(100% - 58px),
+    rgba(0,0,0,.92) calc(100% - 50px),
+    rgba(0,0,0,.70) calc(100% - 38px),
+    rgba(0,0,0,.42) calc(100% - 25px),
+    rgba(0,0,0,.16) calc(100% - 11px),
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(0,0,0,.18) 18px,
+    rgba(0,0,0,.58) 48px,
+    #000 92px,
+    #000 calc(100% - 58px),
+    rgba(0,0,0,.92) calc(100% - 50px),
+    rgba(0,0,0,.70) calc(100% - 38px),
+    rgba(0,0,0,.42) calc(100% - 25px),
+    rgba(0,0,0,.16) calc(100% - 11px),
+    transparent 100%
+  ) !important;
+}
+
+/* Keep the glass blur local to the composer itself only. */
+.right-thread .conversation .ComposeMessage-module__wrapper::before {
+  top: -38px !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.08) !important;
+  backdrop-filter: blur(12px) saturate(1.08) !important;
+}
+
+/* ===== BOTTOM EDGE V2: smooth reversible shrink + fade ===== */
+/* Pure scroll-position animation: no timers, no JS, no blur. Reverses perfectly when scroll direction reverses. */
+@supports (animation-timeline: view()) {
+  .right-thread .conversation .messages-list-scrolling-container .message-container > .message {
+    animation-name: beeper-bottom-edge-pass !important;
+    animation-duration: 1ms !important;
+    animation-timing-function: linear !important;
+    animation-fill-mode: both !important;
+    animation-timeline: --beeper-message-pass !important;
+    animation-range: entry 0% entry 32% !important;
+    transform-origin: center bottom !important;
+  }
+
+  @keyframes beeper-bottom-edge-pass {
+    0% {
+      transform: translate3d(0, 5px, 0) scale(.968, .93);
+      opacity: .10;
+    }
+    28% {
+      transform: translate3d(0, 3px, 0) scale(.978, .95);
+      opacity: .34;
+    }
+    62% {
+      transform: translate3d(0, 1px, 0) scale(.992, .98);
+      opacity: .76;
+    }
+    82% {
+      transform: translate3d(0, .35px, 0) scale(.997, .993);
+      opacity: .93;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .right-thread .conversation .messages-list-scrolling-container .message-container > .message {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ===== COMPOSER ROW: alignment only, keep native button sizes ===== */
+.ComposeMessage-module__input.compose-text {
+  transform: translateY(-1px) !important;
+}
+
+/* ===== COMPOSER TEXT FIELD: slightly shorter only ===== */
+.ComposeMessage-module__input.compose-text {
+  min-height: 40px !important;
+  height: 40px !important;
+  max-height: 40px !important;
+}
+
+.ComposeMessage-module__input.compose-text .ComposeMessage-module__messageInputContainer,
+.ComposeMessage-module__input.compose-text .message-input-scroll,
+.ComposeMessage-module__input.compose-text #message-input {
+  min-height: 40px !important;
+  height: 40px !important;
+  max-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* ===== COMPOSER TEXT FIELD: compact final height ===== */
+.ComposeMessage-module__input.compose-text {
+  min-height: 34px !important;
+  height: 34px !important;
+  max-height: 34px !important;
+  transform: translateY(-1px) !important;
+}
+
+.ComposeMessage-module__input.compose-text .ComposeMessage-module__messageInputContainer,
+.ComposeMessage-module__input.compose-text .message-input-scroll,
+.ComposeMessage-module__input.compose-text #message-input {
+  min-height: 34px !important;
+  height: 34px !important;
+  max-height: 34px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.ComposeMessage-module__input.compose-text .tiptap.ProseMirror,
+.ComposeMessage-module__input.compose-text .ComposeMessage-module__textAreaButtons {
+  min-height: 34px !important;
+  height: 34px !important;
+  max-height: 34px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* ===== COMPOSER TEXT FIELD: 38px target ===== */
+.ComposeMessage-module__input.compose-text {
+  min-height: 38px !important;
+  height: 38px !important;
+  max-height: 38px !important;
+}
+
+.ComposeMessage-module__input.compose-text .ComposeMessage-module__messageInputContainer,
+.ComposeMessage-module__input.compose-text .message-input-scroll,
+.ComposeMessage-module__input.compose-text #message-input,
+.ComposeMessage-module__input.compose-text .tiptap.ProseMirror,
+.ComposeMessage-module__input.compose-text .ComposeMessage-module__textAreaButtons {
+  min-height: 38px !important;
+  height: 38px !important;
+  max-height: 38px !important;
+}
+
+
+/* ===== COMPOSER TEXT FIELD: force actual outer height ===== */
+.right-thread .conversation .compose-message-container .ComposeMessage-module__input.compose-text {
+  box-sizing: border-box !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  max-height: 38px !important;
+}
+
+.right-thread .conversation .compose-message-container .ComposeMessage-module__input.compose-text .ComposeMessage-module__messageInputContainer,
+.right-thread .conversation .compose-message-container .ComposeMessage-module__input.compose-text .message-input-scroll,
+.right-thread .conversation .compose-message-container .ComposeMessage-module__input.compose-text #message-input {
+  box-sizing: border-box !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  max-height: 38px !important;
+}
