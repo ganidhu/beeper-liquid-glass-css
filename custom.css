@@ -758,12 +758,10 @@
   position: relative !important;
 }
 
-/* Take the composer out of normal flex flow so messages can exist behind it. */
+/* Keep the composer in normal flex flow. Its height is dynamic for drafts
+   and reply previews, so absolute overlay positioning can cover newest messages. */
 .right-thread .conversation > .compose-message-container {
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
+  position: relative !important;
   z-index: 30 !important;
   overflow: visible !important;
   background: transparent !important;
@@ -787,19 +785,13 @@
   min-height: 0 !important;
 }
 
-/* Preserve room for the final message while still allowing scroll-behind. */
+/* The composer remains in flow, so no artificial bottom allowance is needed. */
 .right-thread .conversation .messages-list-scrolling-container {
-  padding-bottom: 74px !important;
-  scroll-padding-bottom: 74px !important;
+  padding-bottom: 0 !important;
+  scroll-padding-bottom: 0 !important;
 }
 
 
-/* A reply preview can grow above the input. Reserve that additional space at
-   the scroll boundary so the absolute composer cannot cover the newest message. */
-.right-thread .conversation:has(.LinkedMessage-module__linkedMessageContent) .messages-list-scrolling-container {
-  padding-bottom: 150px !important;
-  scroll-padding-bottom: 150px !important;
-}
 
 /* Feathered liquid blur behind and above the composer. */
 .right-thread .conversation .ComposeMessage-module__wrapper {
