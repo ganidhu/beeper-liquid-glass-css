@@ -793,6 +793,14 @@
   scroll-padding-bottom: 74px !important;
 }
 
+
+/* A reply preview can grow above the input. Reserve that additional space at
+   the scroll boundary so the absolute composer cannot cover the newest message. */
+.right-thread .conversation:has(.LinkedMessage-module__linkedMessageContent) .messages-list-scrolling-container {
+  padding-bottom: 150px !important;
+  scroll-padding-bottom: 150px !important;
+}
+
 /* Feathered liquid blur behind and above the composer. */
 .right-thread .conversation .ComposeMessage-module__wrapper {
   position: relative !important;
@@ -1033,30 +1041,39 @@
   align-items: center !important;
 }
 
-/* ===== COMPOSER TEXT FIELD: 38px target ===== */
+/* ===== COMPOSER TEXT FIELD: compact single line, bounded growth for drafts ===== */
 .ComposeMessage-module__input.compose-text {
   min-height: 38px !important;
-  height: 38px !important;
-  max-height: 38px !important;
+  height: auto !important;
+  max-height: 132px !important;
 }
 
 .ComposeMessage-module__input.compose-text .ComposeMessage-module__messageInputContainer,
 .ComposeMessage-module__input.compose-text .message-input-scroll,
 .ComposeMessage-module__input.compose-text #message-input,
-.ComposeMessage-module__input.compose-text .tiptap.ProseMirror,
-.ComposeMessage-module__input.compose-text .ComposeMessage-module__textAreaButtons {
+.ComposeMessage-module__input.compose-text .tiptap.ProseMirror {
   min-height: 38px !important;
-  height: 38px !important;
-  max-height: 38px !important;
+  height: auto !important;
+  max-height: 120px !important;
+}
+
+.ComposeMessage-module__input.compose-text .message-input-scroll {
+  overflow-y: auto !important;
+}
+
+.ComposeMessage-module__input.compose-text .ComposeMessage-module__textAreaButtons {
+  min-height: 34px !important;
+  height: 34px !important;
+  max-height: 34px !important;
 }
 
 
-/* ===== COMPOSER TEXT FIELD: force actual outer height ===== */
+/* ===== COMPOSER TEXT FIELD: force bounded outer growth ===== */
 .right-thread .conversation .compose-message-container .ComposeMessage-module__input.compose-text {
   box-sizing: border-box !important;
   min-height: 38px !important;
-  height: 38px !important;
-  max-height: 38px !important;
+  height: auto !important;
+  max-height: 132px !important;
 }
 
 .right-thread .conversation .compose-message-container .ComposeMessage-module__input.compose-text .ComposeMessage-module__messageInputContainer,
@@ -1064,8 +1081,8 @@
 .right-thread .conversation .compose-message-container .ComposeMessage-module__input.compose-text #message-input {
   box-sizing: border-box !important;
   min-height: 38px !important;
-  height: 38px !important;
-  max-height: 38px !important;
+  height: auto !important;
+  max-height: 120px !important;
 }
 
 /* ===== REPLY PREVIEW: compact glass, preserve Beeper's internal layout ===== */
@@ -1337,7 +1354,7 @@
 
 /* Allow up to three clean lines before clipping the preview card itself. */
 .right-thread .conversation .compose-message-container .LinkedMessage-module__linkedMessageContent {
-  max-height: 60px !important;
+  max-height: 64px !important;
   padding-top: 6px !important;
   padding-bottom: 6px !important;
 }
